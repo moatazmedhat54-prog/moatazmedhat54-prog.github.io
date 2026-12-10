@@ -31,7 +31,7 @@ nav .links a{opacity:.75;transition:opacity .4s}nav .links a:hover{opacity:1}
 nav .mark{font-family:Gloock;font-size:20px}
 @media(max-width:600px){nav{padding:14px 16px}nav .links{gap:4px;font-size:11px}nav .links a{padding:8px 6px}}
 </style>
-<nav><a class="mark" href="#top">M.M</a><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<nav><a class="mark" href="#top">M.M</a><div class="links"><a href="#work">Work</a><a href="#series">Series</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 
 <!-- HERO: Abu Simbel clip -->
 <style>
@@ -118,6 +118,25 @@ nav .mark{font-family:Gloock;font-size:20px}
 <section id="index"><h3>Index</h3><div id="rows"></div></section>
 <div class="peek" id="peek"></div>
 
+<!-- SERIES statement -->
+<style>
+#series{padding:clamp(110px,16vw,200px) 24px;text-align:center;border-top:1px solid var(--line)}
+#series .intro{margin-bottom:56px}
+.series-card{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;position:relative;max-width:1100px;margin:0 auto;aspect-ratio:21/9;border-radius:10px;overflow:hidden;background:var(--bg2)}
+.series-card .mos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.series-card .mos i{background:center/cover;transition:transform 1.4s cubic-bezier(.2,.7,.1,1),filter 1s;filter:brightness(.55) saturate(.9)}
+.series-card:hover .mos i{transform:scale(1.06);filter:brightness(.75)}
+.series-card .lbl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 30%,#000a)}
+.series-card .lbl span{border:1px solid var(--text);border-radius:99px;padding:12px 26px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(6px);background:#0006;transition:background .5s,color .5s}
+.series-card:hover .lbl span{background:var(--text);color:var(--bg)}
+.series-card:focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+@media(max-width:700px){#series{padding:100px 20px}.series-card{aspect-ratio:4/5}.series-card .mos{grid-template-columns:1fr 1fr}}
+</style>
+<section id="series">
+  <p class="intro" id="seriesLine">And then I made my own <em>AI series</em></p>
+  <button class="series-card" id="seriesCard" aria-label="Watch the series"><div class="mos" id="seriesMos"></div><div class="lbl"><span>▶ Watch the series · 4 episodes</span></div></button>
+</section>
+
 <!-- CONTACT -->
 <style>
 #contact{padding:140px 24px 100px;text-align:center;border-top:1px solid var(--line)}
@@ -157,6 +176,16 @@ footer{display:flex;justify-content:space-between;padding:28px 32px;color:var(--
 .proj-stills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:72px}
 .proj-stills img{width:100%;border-radius:6px}
 .proj-stills img:first-child:nth-last-child(odd),.proj-stills img:nth-child(3n+1):last-child{grid-column:1/-1}
+.proj-eps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.proj-eps[hidden]{display:none}
+.ep{all:unset;cursor:pointer;display:block;border-radius:6px;overflow:hidden;background:var(--bg2);opacity:.55;transition:opacity .5s}
+.ep:hover,.ep.on{opacity:1}
+.ep.on{outline:1px solid var(--sand);outline-offset:3px}
+.ep i{display:block;aspect-ratio:16/9;background:#1a1a1d center/cover}
+.ep b{display:block;padding:10px 12px 2px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);font-weight:600}
+.ep span{display:block;padding:0 12px 12px;font-family:'Instrument Serif',serif;font-size:20px;line-height:1.15}
+.ep small{display:block;padding:0 12px 12px;margin-top:-8px;color:var(--muted);font-size:13px;direction:rtl;text-align:left}
+@media(max-width:700px){.proj-eps{grid-template-columns:1fr 1fr;gap:12px}}
 .proj-next{all:unset;cursor:pointer;display:block;width:100%;margin-top:120px;padding-top:40px;border-top:1px solid var(--line);text-align:center}
 .proj-next small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .proj-next b{display:block;font-family:Gloock;font-weight:400;text-transform:uppercase;font-size:clamp(34px,6vw,84px);line-height:1;margin-top:10px;transition:color .6s}
@@ -169,6 +198,7 @@ footer{display:flex;justify-content:space-between;padding:28px 32px;color:var(--
     <p class="proj-type" id="pType"></p>
     <h2 id="pTitle"></h2>
     <div class="proj-film" id="pFilm"></div>
+    <div class="proj-eps" id="pEps" hidden></div>
     <div class="proj-meta">
       <div><small>Client</small><span id="pClient"></span></div>
       <div><small>Role</small><span id="pRole"></span></div>
@@ -234,6 +264,14 @@ const WORKS = [
   {id:"global-travel-solution", title:"Global Travel Solution", type:"Commercial", year:"", client:"", role:"", tools:"", about:"",
    poster:"img/global-travel.jpg", vimeo:"https://vimeo.com/1254265112", stills:[]}
 ];
+// المسلسل: 4 حلقات
+const SERIES = {id:"ai-series", title:"AI Series", type:"AI Comedy Series · 4 Episodes", year:"", client:"", role:"", tools:"", about:"",
+  episodes:[
+    {title:"The New Employee", ar:"حياة موظف الجديد", poster:"img/series-ep1.jpg", vimeo:"https://vimeo.com/1254271443"},
+    {title:"Playing with the Kids", ar:"اللعب مع العيال", poster:"img/series-ep2.jpg", vimeo:"https://vimeo.com/1254269483"},
+    {title:"Trend Madness", ar:"جنون الترند", poster:"img/series-ep3.jpg", vimeo:"https://vimeo.com/1254272691"},
+    {title:"Episode 4", ar:"", poster:"", vimeo:"https://vimeo.com/1254273970"}
+  ]};
 /* ================================== */
 
 const parse = u => u && u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+)|\?h=(\w+))?/);
@@ -294,6 +332,10 @@ WORKS.forEach((w, i) => {
   rows.append(r);
 });
 
+/* series card */
+SERIES.episodes.forEach(e => { const i = document.createElement("i"); i.style.backgroundImage = e.poster ? `url("${e.poster}")` : "none"; document.getElementById("seriesMos").append(i); });
+document.getElementById("seriesCard").onclick = () => openProject("ai-series");
+
 /* copy email */
 const cm = document.getElementById("copyMail"); cm.textContent = EMAIL;
 cm.onclick = () => navigator.clipboard.writeText(EMAIL).then(() => { cm.textContent = "copied ✨"; setTimeout(() => cm.textContent = EMAIL, 1600); }).catch(() => {});
@@ -302,6 +344,13 @@ cm.onclick = () => navigator.clipboard.writeText(EMAIL).then(() => { cm.textCont
 /* ===== project pages (#project-id in the address) ===== */
 const proj = document.getElementById("proj"), $ = id => document.getElementById(id);
 let lenisRef = null, openId = null;
+const ALL = () => [...WORKS, SERIES];
+function showEpisode(w, i) {
+  const e = w.episodes[i], src = embed(e.vimeo, "dnt=1");
+  $("pFilm").innerHTML = src ? `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>` : "Episode coming soon";
+  if (src) $("pFilm").querySelector("iframe").title = e.title;
+  $("pEps").querySelectorAll(".ep").forEach((b, k) => b.classList.toggle("on", k === i));
+}
 function fillProject(w) {
   $("pType").textContent = w.type; $("pTitle").textContent = w.title;
   [["pClient", w.client], ["pRole", w.role], ["pYear", w.year], ["pTools", w.tools]].forEach(([id, v]) => { $(id).textContent = v || ""; $(id).parentElement.hidden = !v; });
@@ -311,14 +360,26 @@ function fillProject(w) {
   if (!src && w.video) { $("pFilm").innerHTML = `<video src="${w.video}" poster="${w.poster || ""}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;background:#000"></video>`; }
   else $("pFilm").innerHTML = src ? `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title=""></iframe>` : "Film coming soon";
   if (src) $("pFilm").querySelector("iframe").title = w.title;
+  $("pEps").hidden = !w.episodes; $("pEps").innerHTML = "";
+  if (w.episodes) {
+    w.episodes.forEach((e, i) => {
+      const b = document.createElement("button"); b.className = "ep";
+      b.innerHTML = `<i></i><b>Episode ${String(i + 1).padStart(2, "0")}</b><span></span><small></small>`;
+      if (e.poster) b.querySelector("i").style.backgroundImage = `url("${e.poster}")`;
+      b.querySelector("span").textContent = e.title; b.querySelector("small").textContent = e.ar;
+      b.onclick = () => showEpisode(w, i);
+      $("pEps").append(b);
+    });
+    showEpisode(w, 0);
+  }
   $("pStills").innerHTML = "";
   (w.stills || []).forEach(u => { const i = new Image(); i.src = u; i.alt = w.title; i.loading = "lazy"; $("pStills").append(i); });
-  const nx = WORKS[(WORKS.indexOf(w) + 1) % WORKS.length];
+  const list = ALL(), nx = list[(list.indexOf(w) + 1) % list.length];
   $("pNextT").textContent = nx.title; $("pNext").onclick = () => openProject(nx.id);
   proj.scrollTop = 0;
 }
 function openProject(id, fromHash) {
-  const w = WORKS.find(x => x.id === id); if (!w) return;
+  const w = ALL().find(x => x.id === id); if (!w) return;
   const wasOpen = !!openId; openId = id;
   if (!fromHash && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
   lenisRef && lenisRef.stop(); document.documentElement.style.overflow = "hidden"; heroVid.pause();
@@ -339,7 +400,7 @@ function closeProject(fromHash) {
 }
 $("projClose").onclick = $("projClose2").onclick = () => closeProject();
 addEventListener("keydown", e => { if (e.key === "Escape" && openId) closeProject(); });
-const route = () => { const id = location.hash.slice(1); WORKS.some(w => w.id === id) ? openProject(id, true) : closeProject(true); };
+const route = () => { const id = location.hash.slice(1); ALL().some(w => w.id === id) ? openProject(id, true) : closeProject(true); };
 addEventListener("hashchange", route);
 
 /* ===== motion ===== */
@@ -381,6 +442,18 @@ if (window.gsap && !reduce) {
   gsap.fromTo("#plane", {scale: 1.15}, {scale: .92, ease: "none", scrollTrigger: st});
   gsap.fromTo(".stream-title", {opacity: 0, scale: .9}, {opacity: 1, scale: 1, ease: "none", scrollTrigger: {trigger: "#work", start: "top 70%", end: "top top", scrub: 1.4}});
   gsap.to(".stream-title", {opacity: 0, y: -60, ease: "none", scrollTrigger: {trigger: "#work", start: "30% top", end: "50% top", scrub: 1.4}});
+
+  // series line + card
+  const sl = document.getElementById("seriesLine");
+  [...sl.childNodes].forEach(n => {
+    if (n.nodeType !== 3) return;
+    const f = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) return f.append(t); const sp = document.createElement("span"); sp.className = "w"; sp.textContent = t; f.append(sp); });
+    n.replaceWith(f);
+  });
+  gsap.from("#seriesLine > *", {opacity: 0, y: 40, filter: "blur(8px)", stagger: .06, ease: "none", scrollTrigger: {trigger: "#seriesLine", start: "top 85%", end: "bottom 55%", scrub: 1.5}});
+  gsap.from("#seriesCard", {opacity: 0, y: 80, scale: .96, duration: 1.8, ease: EASE, scrollTrigger: {trigger: "#seriesCard", start: "top 88%"}});
+  gsap.from("#seriesMos i", {scale: 1.25, ease: "none", scrollTrigger: {trigger: "#seriesCard", start: "top bottom", end: "bottom top", scrub: 1.5}});
 
   // index + contact
   gsap.utils.toArray(".row").forEach(r => gsap.from(r, {opacity: 0, y: 50, duration: 1.6, ease: EASE, scrollTrigger: {trigger: r, start: "top 92%"}}));
