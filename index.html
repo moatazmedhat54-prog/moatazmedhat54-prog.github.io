@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moataz Medhat — Content Creator & AI Filmmaker</title>
-<meta name="claude:search" content="A black, cinematic one-page portfolio for a content creator and AI filmmaker. It opens on a full-screen film clip with a large serif title, then an intro line with small photos set inside the words, then a tilted 3D wall of project cards that glides diagonally as you scroll, an index of projects that open a full project page with the film, credits, story and stills, and a get-in-touch section. Similar to minimalist filmmaker and photographer portfolio sites.">
+<meta name="claude:search" content="A black, cinematic one-page portfolio for a content creator and AI filmmaker. It opens on a full-screen film clip with a large serif title, then a large serif intro line, then a tilted 3D wall of project cards that glides diagonally as you scroll, an index of projects that open a full project page with the film, credits, story and stills, and a get-in-touch section. Similar to minimalist filmmaker and photographer portfolio sites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -70,7 +70,7 @@ nav .mark{font-family:Gloock;font-size:20px}
 .bio a{border-bottom:1px solid var(--muted)}
 </style>
 <section id="about">
-  <p class="intro" id="intro">A <span class="ph" style="aspect-ratio:3/4"><img src="img/me-front.webp" alt="Moataz"></span> director from Egypt <span class="ph" style="aspect-ratio:4/5"><img src="img/me-side.webp" alt=""></span> who turned AI into <em>cinema</em> <span class="ph" style="aspect-ratio:3/5"><img src="img/me-fit.webp" alt=""></span></p>
+  <p class="intro" id="intro">A director from Egypt who turned AI into <em>cinema</em></p>
   <p class="bio">Moataz Medhat (<a href="https://instagram.com/moatazmedhat_x" target="_blank" rel="noopener">@moatazmedhat_x</a>) is a content creator and AI filmmaker based in Egypt. He writes, directs and finishes cinematic short films, commercials and social content, using AI as the crew and classic film language as the rulebook.</p>
   <a class="pill-btn" href="#work">See the work</a>
 </section>
@@ -370,7 +370,6 @@ if (window.gsap && !reduce) {
   });
   gsap.from("#intro > *", {opacity: 0, y: 40, filter: "blur(8px)", stagger: .06, ease: "none",
     scrollTrigger: {trigger: "#intro", start: "top 85%", end: "bottom 55%", scrub: 1.5}});
-  gsap.from("#intro .ph img", {scale: 1.4, ease: "none", scrollTrigger: {trigger: "#intro", start: "top 90%", end: "bottom 50%", scrub: 1.5}});
   gsap.from([".bio", "#about .pill-btn"], {opacity: 0, y: 30, duration: 1.6, ease: EASE, stagger: .15, scrollTrigger: {trigger: ".bio", start: "top 85%"}});
 
   // work: columns glide in opposite directions on the tilted plane
